@@ -1,0 +1,23 @@
+{
+  "name": "rag_pipline",
+  "version": "1.0.0",
+  "description": "Learning RAG",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "index": "tsx src/indexing.ts",
+    "build": "tsc",
+    "search": "tsx src/search.ts"
+  },
+  "author": "duddu koti",
+  "license": "ISC",
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.18.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16"
+  },
+  "type": "module"
+}
