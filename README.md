@@ -1,15 +1,15 @@
-Setup the Qdrant account
-Create a Cluster
-Setup the project - empty repo
-npm init
-Create .env file and paste the QDRANT_API_KEY and QDRANT_HOST here
-git init and add a gitignore file
-npm install @qdrant/js-client-rest
-Connect to Qdrant Cloud
-npm i -D @types/node
-Add node type in tsconfig
-Creating a collection which is named items
-buiding points array out of data
-Upsert points to the collection
-npm install dotenv and add import "dotenv/config" into indexing.ts
-Run the code and you should see the collection getting updated
+1. Set up the Qdrant account
+2. Create a cluster
+3. Set up the project (empty repo)
+4. `npm init`
+5. Create a `.env` file and paste `QDRANT_API_KEY` and `QDRANT_HOST` in it
+6. `git init` and add a `.gitignore` file
+7. `npm install @qdrant/js-client-rest`
+8. Connect to Qdrant Cloud
+9. `npm i -D @types/node`
+10. Add the node type in `tsconfig`
+11. Create a collection named `items`
+12. Build a points array from the data
+13. Upsert the points to the collection
+14. `npm install dotenv` and add `import "dotenv/config"` to `indexing.ts`
+15. Run the code, and you should see the collection getting updated
