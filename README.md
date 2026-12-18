@@ -1,5 +1,5 @@
-## Basic RAG Project
 
+## Basic RAG Project
 1.Create  our knowledge base(some .txt files)
 2.Docment Loading
 3.Chunking
@@ -10,10 +10,6 @@
 8.Retrive relevant Chunks from vector DB
 9.Pass the Chunks and query into LLM
 10.Genarate the final response of our query
-
-
-
-
 
 
 
