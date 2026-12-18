@@ -8,13 +8,29 @@ const qdrant = new QdrantClient({
   apiKey: process.env.QDRANT_API_KEY,
 });
 
-async function ensureCollection() {
-  const { exists } = await qdrant.collectionExists(COLLECTION_NAME);
-  if (!exists) {
-    await qdrant.createCollection(COLLECTION_NAME, {
-      vectors: { size: VECTOR_DIMENSION, distance: "Cosine" },
+let collectionReady = null;
+
+// Create the collection if needed, plus a keyword index on file_path
+// (Qdrant Cloud requires an index to filter or delete by a field).
+// Runs once per process.
+function ensureCollection() {
+  collectionReady ??= (async () => {
+    const { exists } = await qdrant.collectionExists(COLLECTION_NAME);
+    if (!exists) {
+      await qdrant.createCollection(COLLECTION_NAME, {
+        vectors: { size: VECTOR_DIMENSION, distance: "Cosine" },
+      });
+    }
+    await qdrant.createPayloadIndex(COLLECTION_NAME, {
+      field_name: "file_path",
+      field_schema: "keyword",
+      wait: true,
     });
-  }
+  })().catch((error) => {
+    collectionReady = null;
+    throw error;
+  });
+  return collectionReady;
 }
 
 // Same file + paragraph always gives the same id, so re-indexing
@@ -39,5 +55,15 @@ export async function storeEmbeddings(filePath, chunks, embeddings) {
     },
   }));
 
-  await qdrant.upsert(COLLECTION_NAME, { points });
+  // wait: true so the new chunks are searchable as soon as this returns.
+  await qdrant.upsert(COLLECTION_NAME, { wait: true, points });
+}
+
+// Remove every chunk of one file from Qdrant.
+export async function deleteDocumentPoints(filePath) {
+  await ensureCollection();
+  await qdrant.delete(COLLECTION_NAME, {
+    wait: true,
+    filter: { must: [{ key: "file_path", match: { value: filePath } }] },
+  });
 }

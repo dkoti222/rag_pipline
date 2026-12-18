@@ -1,3 +1,10 @@
 .env
 node_modules
 dist
+data
+
+# Documents uploaded through the app stay on this computer only.
+src/docs/*
+!src/docs/dario.txt
+!src/docs/musk.txt
+!src/docs/sam.txt

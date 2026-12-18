@@ -1,5 +1,5 @@
 import { chunkDocument } from "./chunkDocument.js";
-import { DOCUMENT_PATHS } from "./config.js";
+import { listDocumentPaths } from "./documents.js";
 import { loadDocument } from "./loadDocument.js";
 import { tokenizeText } from "./tokenizeText.js";
 
@@ -9,10 +9,15 @@ const B = 0.75;
 // Build the in-memory index once and reuse it for every query.
 let indexPromise = null;
 
+// Call after adding or removing a document so the next query rebuilds the index.
+export function resetBM25Index() {
+  indexPromise = null;
+}
+
 async function buildIndex() {
   const chunks = [];
 
-  for (const filePath of DOCUMENT_PATHS) {
+  for (const filePath of await listDocumentPaths()) {
     const paragraphs = chunkDocument(await loadDocument(filePath));
     for (const [index, text] of paragraphs.entries()) {
       const tokens = tokenizeText(text);
@@ -44,7 +49,11 @@ async function buildIndex() {
 }
 
 export async function retrieveBM25(query, limit = 7) {
-  indexPromise ??= buildIndex();
+  // If building fails, forget it so the next query tries again.
+  indexPromise ??= buildIndex().catch((error) => {
+    indexPromise = null;
+    throw error;
+  });
   const { chunks, docFreqs, avgdl } = await indexPromise;
 
   const N = chunks.length;
