@@ -5,11 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "index": "tsx src/indexing.ts",
-    "build": "tsc",
     "start": "node src/basic-rag/index.js",
-    "dev": "node src/basic-rag/index.js",
-    "search": "tsx src/search.ts"
+    "index": "node src/basic-rag/index.js",
+    "query": "node src/basic-rag/query.js"
   },
   "author": "duddu koti",
   "license": "ISC",
